@@ -11,12 +11,14 @@ class CodeGenerator(ASTVisitor):
         original_source_code='',
         line_adjust=0,
         line_file_prefix='',
+        line_end_safeguard_prefix='safeguard',
     ):
         self.ast = ast
         self.emit_line_directives = emit_line_directives
         self.original_source_code = original_source_code
         self.line_adjust = line_adjust
         self.line_file_prefix = line_file_prefix
+        self.line_end_safeguard_prefix = line_end_safeguard_prefix
 
         self.indent = 0
         self.current_line = 0
@@ -28,7 +30,7 @@ class CodeGenerator(ASTVisitor):
         code = self.visit(self.ast)
 
         if self.emit_line_directives:
-            code = f'{code}\n# 1 "thcc_debug_keep_safeguard"\n'
+            code = f'{code}\n# 1 "{self.line_end_safeguard_prefix}"\n'
 
         return code
 
