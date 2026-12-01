@@ -37,8 +37,8 @@ def test_generator(parser, update):
     """
     ast = parser.parse(code)
 
-    generator = CodeGenerator()
-    code = generator.generate(ast, debug=True)
+    generator = CodeGenerator(ast)
+    code = generator.generate()
 
     file_path = os.path.join(os.path.realpath(os.path.dirname(__file__)),
                              "test_generator.c")
