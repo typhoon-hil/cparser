@@ -134,18 +134,6 @@ class CodeGenerator(ASTVisitor):
         ret += "}"
         return ret
 
-    def visit_iteration_stat(self, node):
-        iter_name = node.children[0].value
-
-        if iter_name == "while":
-            ret = "while ("
-            ret += self.visit(node.children[2])  # visit exp
-            ret += ")"
-            ret += self._generate_stat(node.children[4])  # visit stat
-            return ret
-
-        return self._generic_visit(node)
-
     def visit_jump_stat(self, node):
         ret = " ".join(self.visit(c) for c in node.children[:-1])
         return ret + ";"
