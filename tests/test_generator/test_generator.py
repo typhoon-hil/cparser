@@ -4,44 +4,66 @@ from cparser.generator import CodeGenerator
 
 
 def test_generator(parser, update):
-    """Tests visitor that renames the id's."""
+    code = _read_code_file()
 
-    code = """
-    typedef struct {
-        int element;
-        int weight;
-    } Atom;
-
-    typedef int int_T;
-    Atom helium;
-    int a = 5;
-    
-    int main(int argc, const char **argv){
-    
-       
-        
-        int n;
-        for(n = 0; n < helium.weight; n++){
-            a = 10;
-        }
-    
-        while(helium.element < 10){
-            helium.element = helium.weight + helium.element + 100;
-        }
-    
-
-    
-        return 0;
-    }
-    
-    """
     ast = parser.parse(code)
 
     generator = CodeGenerator(ast)
-    code = generator.generate()
+    gen_code = generator.generate()
 
-    file_path = os.path.join(os.path.realpath(os.path.dirname(__file__)),
-                             "test_generator.c")
+    _write_compare_file("test_generator.c", gen_code, update)
+
+
+def test_generator_debug_unmapped(parser, update):
+    code = _read_code_file()
+
+    ast = parser.parse(code)
+
+    generator = CodeGenerator(
+        ast,
+        emit_line_directives=True,
+        original_source_code=code,
+        line_file_prefix="code_file.c"
+    )
+    gen_code = generator.generate()
+
+    _write_compare_file("test_generator_debug_unmapped.c", gen_code, update)
+
+
+def test_generator_debug_mapped(parser, update):
+    code = _read_code_file()
+
+    ast = parser.parse(code)
+    ast_part = ast.children[0].children[1].children[0]
+
+    generator = CodeGenerator(
+        ast_part,
+        emit_line_directives=True,
+        original_source_code=code,
+        line_file_prefix="code_single_func",
+        line_adjust=10
+    )
+    gen_code = generator.generate()
+
+    _write_compare_file("test_generator_debug_mapped.c", gen_code, update)
+
+
+def _read_code_file():
+    file_path = os.path.join(
+        os.path.realpath(os.path.dirname(__file__)),
+        "code.c"
+    )
+
+    with open(file_path, "r") as code_file:
+        return code_file.read()
+
+
+def _write_compare_file(name, code, update):
+    file_path = os.path.join(
+        os.path.realpath(os.path.dirname(__file__)),
+        name
+    )
+
     if update:
         with open(file_path, "w") as f:
             f.write(code)
