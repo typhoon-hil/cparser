@@ -1,20 +1,3 @@
-# 1 "ex_codegen_dsp.c"
-# 1 "<built-in>" 1
-# 1 "<built-in>" 3
-# 332 "<built-in>" 3
-# 1 "<command line>" 1
-# 1 "<built-in>" 2
-# 1 "ex_codegen_dsp.c" 2
-# 17 "ex_codegen_dsp.c"
-# 1 "./ex_codegen_dsp.h" 1
-# 21 "./ex_codegen_dsp.h"
-# 1 "c:\\pycparser\\utils\\fake_libc_include\\math.h" 1
-# 1 "c:\\pycparser\\utils\\fake_libc_include/_fake_defines.h" 1
-# 2 "c:\\pycparser\\utils\\fake_libc_include\\math.h" 2
-# 1 "c:\\pycparser\\utils\\fake_libc_include/_fake_typedefs.h" 1
-
-
-
 typedef int size_t;
 typedef int __builtin_va_list;
 typedef int __gnuc_va_list;
@@ -182,17 +165,6 @@ typedef struct MirDisplayConfig MirDisplayConfig;
 typedef struct xcb_connection_t xcb_connection_t;
 typedef uint32_t xcb_window_t;
 typedef uint32_t xcb_visualid_t;
-# 3 "c:\\pycparser\\utils\\fake_libc_include\\math.h" 2
-# 22 "./ex_codegen_dsp.h" 2
-# 1 "c:\\pycparser\\utils\\fake_libc_include\\stddef.h" 1
-# 23 "./ex_codegen_dsp.h" 2
-# 1 "c:\\pycparser\\utils\\fake_libc_include\\string.h" 1
-# 24 "./ex_codegen_dsp.h" 2
-# 1 "./rtwtypes.h" 1
-# 29 "./rtwtypes.h"
-# 1 "c:\\pycparser\\utils\\fake_libc_include\\limits.h" 1
-# 30 "./rtwtypes.h" 2
-# 48 "./rtwtypes.h"
 typedef signed char int8_T;
 typedef unsigned char uint8_T;
 typedef short int16_T;
@@ -277,7 +249,7 @@ typedef struct {
   uint32_T re;
   uint32_T im;
 } cuint32_T;
-# 177 "./rtwtypes.h"
+
 typedef void * pointer_T;
 
 
@@ -293,23 +265,20 @@ typedef enum {
 
 
 typedef uint8_T ZCSigState;
-# 200 "./rtwtypes.h"
+
 typedef enum {
   FALLING_ZCEVENT = -1,
   NO_ZCEVENT = 0,
   RISING_ZCEVENT = 1
 } ZCEventType;
-# 25 "./ex_codegen_dsp.h" 2
 
 
-# 1 "./ex_codegen_dsp_types.h" 1
-# 22 "./ex_codegen_dsp_types.h"
+
 typedef struct P_ex_codegen_dsp_T_ P_ex_codegen_dsp_T;
 
 
 typedef struct tag_RTM_ex_codegen_dsp_T RT_MODEL_ex_codegen_dsp_T;
-# 28 "./ex_codegen_dsp.h" 2
-# 39 "./ex_codegen_dsp.h"
+
 typedef struct {
   real_T RandomSource;
   real_T LMSFilter_o3[32];
@@ -373,9 +342,7 @@ extern void ex_codegen_dsp_terminate(void);
 
 
 extern RT_MODEL_ex_codegen_dsp_T *const ex_codegen_dsp_M;
-# 18 "ex_codegen_dsp.c" 2
-# 1 "./ex_codegen_dsp_private.h" 1
-# 34 "./ex_codegen_dsp_private.h"
+
 extern void RandSrcInitState_GZ(const uint32_T seed[], uint32_T state[], int32_T
   nChans);
 extern void RandSrc_GZ_D(real_T y[], const real_T mean[], int32_T meanLen, const
@@ -384,7 +351,6 @@ extern void RandSrc_GZ_D(real_T y[], const real_T mean[], int32_T meanLen, const
 extern void MWSPCGlmsnw_D(const real_T x[], const real_T d[], const real_T mu,
   uint32_T *startIdx, real_T xBuf[], real_T wBuf[], const int32_T wLen, const
   real_T leakFac, const int32_T xLen, real_T y[], real_T eY[], real_T wY[]);
-# 19 "ex_codegen_dsp.c" 2
 
 
 B_ex_codegen_dsp_T ex_codegen_dsp_B;

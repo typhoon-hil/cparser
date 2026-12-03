@@ -426,7 +426,7 @@ def preprocess_file(file_path, cpp_path, cpp_args=None):
     command.append(file_path)
 
     f = tempfile.NamedTemporaryFile(mode="w+", suffix=".c", delete=False)
-    command.extend(["-o", f.name])
+    command.extend(["-o", f.name, "-P"])
 
     # do not show command prompt when running subprocess on Windows.
     params = dict()

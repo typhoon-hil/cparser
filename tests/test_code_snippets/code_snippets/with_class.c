@@ -1,7 +1,3 @@
-# 1 "/tmp/tmp1ssk41g6/cpp_input.c"
-# 1 "<built-in>"
-# 1 "<command-line>"
-# 1 "/tmp/tmp1ssk41g6/cpp_input.c"
 typedef double real;
 typedef unsigned int uint;
 typedef _Complex complex;
