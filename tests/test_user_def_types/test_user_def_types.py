@@ -152,24 +152,6 @@ def test_typedef_multiple(parser, update):
     check_or_update(update, tree, file_path)
 
 
-def test_typedef_with_ppline(parser, update):
-
-    code = """
-    typedef struct
-    {
-        int sh_name;
-        int sh_type;
-        # 201 "C:\\SmallerC\\v0100\\smlrl.c"
-        int sh_flags;
-    } Shd;
-    """
-
-    tree = parser.parse(code)
-    file_path = os.path.join(os.path.realpath(os.path.dirname(__file__)),
-                             "test_typedef_with_ppline.tree")
-    check_or_update(update, tree, file_path)
-
-
 def test_multiple_decl_specs(parser, update):
     code = """
     static const int X = 5;

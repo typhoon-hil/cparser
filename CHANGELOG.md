@@ -9,6 +9,21 @@ Backward incompatible changes are marked with (BIC). These changes are the reaso
 for the major version increase so when upgrading between major versions please
 take a look at related PRs and issues and see if the change affects you.
 
+## [0.6.0] - 2026.12.3
+
+### Added
+- Support for generating line directives corresponding to original code
+- Support for mapping generated line directives to offset (used when embedding code)
+
+### Fixed
+- Fixed improper parsing and generating of hexadecimal unsigned long long literals
+
+### Changed
+- Changed CodeGenerator API to use constructor parameters and require a new instance for every new AST (**BIC**)
+- Removed partial support for preprocessor line directives (**BIC**)
+- Dropped support for debug printing in ASTVisitor
+
+
 ## [0.5.4] - 2025.11.27
 
 ### Changed

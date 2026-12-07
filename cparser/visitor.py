@@ -7,22 +7,18 @@ class ASTVisitor(object):
     rule you want to visit.
     """
 
-    def visit(self, node, debug=False):
-        """Visit a node."""
-        if debug:
-            print("Visiting: %s" % node.symbol.name)
-
+    def visit(self, node):
         visitor = "visit_%s" % node.symbol.name
 
         if hasattr(self, visitor):
             getattr(self, visitor)(node)
 
-        self._generic_visit(node, debug)
+        self._generic_visit(node)
 
         return node
 
-    def _generic_visit(self, node, debug=False):
+    def _generic_visit(self, node):
         """Called if no explicit visitor method is declared for a node."""
         if hasattr(node, "children") and node.children is not None:
             for c in node.children:
-                self.visit(c, debug)
+                self.visit(c)

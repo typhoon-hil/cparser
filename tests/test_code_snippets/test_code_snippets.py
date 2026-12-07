@@ -4,7 +4,6 @@ from tests.utils import check_or_update
 
 
 def test_code_snippets(parser, update):
-
     this_file = os.path.realpath(os.path.dirname(__file__))
     root_path = os.path.split(os.path.abspath(os.path.join(this_file)))[0]
 
@@ -169,7 +168,6 @@ def test_pp_in_loop(parser):
     void main(){
         int sum = 0;
         for(int i = 0; i < 10; i++){
-            # 2 "some fictive path"
             sum =+ 1;
         }
     }
@@ -258,7 +256,6 @@ def test_pp_line_in_stat(parser):
         for(int i = 0; i < n; i++){
 
         }
-        # 1 "C:\\cparser\\utils\\math.h"
     }
     """
 
@@ -303,9 +300,7 @@ def test_array(parser):
 
     code = """
     int cases[] = {
-          # 1 "C:\\some\\path\\scanf.c"
           { 1, 2, 3, 4 },
-          # 2 "C:\\some\\path\\math.h"
           { 5, 6, 7, 8 },
     };
     """
